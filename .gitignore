@@ -1,0 +1,30 @@
+# 构建产物
+/build/
+/dist/
+.build/
+*.apk
+*.idsig
+*.aab
+
+# 签名密钥与本地口令（绝不提交）
+/keystore/
+*.keystore
+*.jks
+*.p12
+signing.properties
+
+# 测试数据、测试脚本与内部测试产物（如需开发调试请在本地另行维护，不提交）
+/tests/
+/tools/
+/test-shots/
+/docs/
+/测试报告.md
+/app/assets/www/samples/
+
+# 本地工具与系统文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

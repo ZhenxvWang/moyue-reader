@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="color-scheme" content="light dark">
+<title>墨阅</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+<!-- 极简启动页：短暂停留后进入书架 -->
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <div class="splash-name">墨阅</div>
+    <div class="splash-sub">本地阅读</div>
+  </div>
+</div>
+
+<!-- 主应用：启动即书架；“我的”已移除，右上角圆圈叹号直接打开“关于” -->
+<div id="app" class="app">
+  <section id="page-shelf" class="page active" aria-label="书架"></section>
+</div>
+
+<!-- 阅读器 -->
+<section id="reader" class="reader" data-theme="paper" aria-hidden="true" aria-label="阅读器">
+  <div id="readerStage" class="reader-stage">
+    <div id="pageViewport" class="page-viewport"><div id="book" class="book"></div></div>
+  </div>
+  <div id="readerFooter" class="reader-footer">
+    <span id="footerChapter" class="rf-chapter"></span>
+    <span id="footerMeta" class="rf-meta"></span>
+  </div>
+
+  <div id="readerChrome" class="reader-chrome" aria-hidden="true">
+    <div class="r-top">
+      <button id="rBack" class="r-icon-btn" aria-label="返回书架" data-icon="chevron-left"></button>
+      <div class="r-top-info">
+        <div id="rTopTitle" class="r-top-title"></div>
+        <div id="rTopChapter" class="r-top-chapter"></div>
+      </div>
+      <button id="rBookmark" class="r-icon-btn" aria-label="添加或取消当前页书签"><span data-icon="bookmark"></span></button>
+      <button id="rMore" class="r-icon-btn" aria-label="书籍详情"><span data-icon="more-h"></span></button>
+    </div>
+    <div class="r-bottom">
+      <div class="r-progress-row">
+        <span id="rProgressPct" class="r-pct">0%</span>
+        <input id="rProgress" class="r-range r-progress-range" type="range" min="0" max="1000" step="1" value="0" aria-label="全书阅读进度">
+        <span id="rProgressEnd" class="r-pct-end">100%</span>
+      </div>
+      <div class="r-toolbar" role="toolbar" aria-label="阅读工具">
+        <button class="r-tool" data-rpanel="toc"><span class="r-tool-ic" data-icon="list"></span><span>目录</span></button>
+        <button class="r-tool" data-rpanel="bookmarks"><span class="r-tool-ic" data-icon="bookmark"></span><span>书签</span></button>
+        <button class="r-tool" data-rpanel="search"><span class="r-tool-ic" data-icon="search"></span><span>搜索</span></button>
+        <button class="r-tool" data-rpanel="settings"><span class="r-tool-ic" data-icon="type"></span><span>排版</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 阅读器底部面板（目录 / 书签 / 排版） -->
+  <div id="rSheetBackdrop" class="r-sheet-backdrop"></div>
+  <div id="rSheet" class="r-sheet" role="dialog" aria-modal="true" aria-label="阅读面板">
+    <div class="r-sheet-handle"></div>
+    <div class="r-sheet-head">
+      <div id="rSheetTitle" class="r-sheet-title"></div>
+      <button id="rSheetClose" class="r-sheet-close" aria-label="关闭面板" data-icon="x"></button>
+    </div>
+    <div id="rSheetBody" class="r-sheet-body"></div>
+  </div>
+
+  <!-- 全文搜索 -->
+  <div id="readerSearch" class="r-search" aria-hidden="true">
+    <div class="r-search-top">
+      <button id="rSearchBack" class="r-icon-btn" aria-label="返回阅读" data-icon="chevron-left"></button>
+      <div class="r-search-field">
+        <span class="r-search-ic" data-icon="search"></span>
+        <input id="rSearchInput" type="search" placeholder="搜索本书内容" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="搜索本书内容">
+        <button id="rSearchClear" class="r-search-clear" aria-label="清空搜索" hidden data-icon="x"></button>
+      </div>
+    </div>
+    <div id="rSearchBody" class="r-search-body"></div>
+  </div>
+
+  <!-- 全书完 -->
+  <div id="endPage" class="end-page" aria-hidden="true"></div>
+</section>
+
+<!-- 全局弹层 -->
+<div id="sheetRoot"></div>
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<div id="importOverlay" class="import-overlay" aria-hidden="true">
+  <div class="import-card">
+    <div class="import-ring"></div>
+    <div id="importTitle" class="import-title">正在导入</div>
+    <div id="importSub" class="import-sub">正在识别章节…</div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reader.js"></script>
+</body>
+</html>
